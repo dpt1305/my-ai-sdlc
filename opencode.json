@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    ".agents/constitution.md",
+    ".agents/protocols/token-budget.md"
+  ],
+  "mcp": {
+    "figma": {
+      "type": "remote",
+      "url": "http://127.0.0.1:3845/mcp",
+      "enabled": true
+    },
+    "opendesign": {
+      "type": "local",
+      "command": ["npx", "-y", "<opendesign-mcp-package>"],
+      "enabled": true
+    },
+    "filesystem": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."],
+      "enabled": true
+    }
+  },
+  "agent": {
+    "orchestrator": {
+      "description": "Boss — drives the full 13-step pipeline, delegates sub-agents.",
+      "mode": "primary",
+      "prompt": "{file:./.agents/roles/orchestrator.md}"
+    },
+    "ba": {
+      "description": "Business Analyst — PRD + user stories (steps 1-2).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/ba.md}"
+    },
+    "design": {
+      "description": "UX Designer — UI/UX spec + tokens (step 4).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/design.md}"
+    },
+    "sa": {
+      "description": "Solution Architect — diagram/HLD/LLD/tasks (steps 5,7,9).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/sa.md}"
+    },
+    "dev": {
+      "description": "Developer — implement code (step 10).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/dev.md}"
+    },
+    "reviewer": {
+      "description": "Reviewer — gate keeper (steps 3,6,11).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/reviewer.md}"
+    },
+    "test": {
+      "description": "QA — generate & run tests (steps 8,12).",
+      "mode": "subagent",
+      "prompt": "{file:./.agents/roles/test.md}"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# Codex config — TEMPLATE to copy into ~/.codex/config.toml
+# Codex reads AGENTS.md at the repo root automatically (shared context). This file only handles MCP + profiles.
+# Codex MCP runs over stdio; an HTTP server (Figma) needs the mcp-remote bridge.
+
+# ---- MCP servers (see .agents/mcp/servers.md) ----
+[mcp_servers.figma]
+command = "npx"
+args = ["-y", "mcp-remote", "http://127.0.0.1:3845/mcp"]
+
+[mcp_servers.opendesign]
+command = "npx"
+args = ["-y", "<opendesign-mcp-package>"]
+
+[mcp_servers.filesystem]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+
+# ---- Profiles (optional): pick model/approval per step ----
+# Usage: codex --profile dev
+[profiles.plan]
+model = "gpt-5-codex"
+approval_policy = "on-request"
+
+[profiles.dev]
+model = "gpt-5-codex"
+approval_policy = "on-failure"

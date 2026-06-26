@@ -1,0 +1,31 @@
+# Pipeline Context — shared state (Boss creates at step 0, updates after each step)
+# Sub-agents read this at startup to learn all upstream outputs.
+
+feature-id: 001-feature-name        # immutable
+module-id: mod01                     # immutable
+tech-stack:                          # immutable (from technical_architecture.md)
+  frontend: React + TypeScript (Vite)
+  backend: Node.js + TypeScript
+  test: Vitest + Playwright
+mode: autonomous
+language: English
+
+current-step: 0                      # 0..13
+status: running                      # running | escalated | complete
+
+# Updated after each step — paths + metrics only, never copied bodies
+artifacts:
+  requirements: []                   # e.g. docs/1-requirements/user-stories.md
+  design: []
+  architecture: []
+  code: []
+  tests: []
+
+gates:
+  step3-requirements: pending        # pending | approved | conditions | rejected | escalated
+  step6-design: pending
+  step11-code: pending
+  step12-test: pending
+
+back-to-plan:
+  cycles: 0                          # max 3

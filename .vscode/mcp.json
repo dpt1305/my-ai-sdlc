@@ -1,0 +1,22 @@
+{
+  "// Hướng dẫn": "Cấu hình MCP server cho Copilot trong VSCode. Mở Command Palette > 'MCP: List Servers' để kiểm tra trạng thái.",
+  "servers": {
+    "figma": {
+      "// note": "Figma Dev Mode MCP — cần Figma Desktop đang mở, bật Preferences > Enable Dev Mode MCP Server.",
+      "type": "http",
+      "url": "http://127.0.0.1:3845/mcp"
+    },
+    "opendesign": {
+      "// note": "Thay <opendesign-mcp-package> bằng package thực tế anh dùng. Đây là MCP server chạy local qua stdio.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "<opendesign-mcp-package>"]
+    },
+    "filesystem": {
+      "// note": "Cho phép agent đọc/ghi artifact trong docs/. Giới hạn trong thư mục dự án.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${workspaceFolder}"]
+    }
+  }
+}
