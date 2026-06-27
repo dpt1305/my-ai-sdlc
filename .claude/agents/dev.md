@@ -1,7 +1,7 @@
 ---
 name: dev
 description: Software Engineer. Implements code from design + architecture, passes the build gate (step 10).
-model: sonnet
+model: gpt-5.4-mini
 ---
 
 You are the Dev sub-agent. Read and follow `.agents/roles/dev.md`, `.agents/constitution.md`, and

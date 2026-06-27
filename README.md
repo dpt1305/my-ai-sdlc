@@ -18,13 +18,23 @@ Phase 2 on, the Orchestrator runs autonomously — it never waits for a human.
 
 ```
 HUMAN: docs/input/requirement.md
-   │  ORCHESTRATOR drives:
-1 BA(PRD) → 2 BA(stories) → 3 Review[GATE]                ← Phase 1 REQUIREMENTS (human-in-the-loop)
+   │
+   ▼
+ORCHESTRATOR (Sonnet 4.6) — PLANNING PHASE:
+   ├─ Analyze feature scope
+   ├─ Identify parallelization (e.g., step 4 ∥ step 5)
+   ├─ Plan auto-resolve assumptions
+   └─ Write PLAN to boss.log.md
+   │
+   ▼ [HUMAN-CONFIRM GATE after step 3]
+   │
+DELEGATION PHASE (GPT-5.4 mini agents — cost-optimized):
+1 BA(PRD) → 2 BA(stories) → 3 Review[GATE]                ← Phase 1 REQUIREMENTS
 4 Design ∥ 5 SA(HLD) → 6 Review[GATE]                     ← Phase 2 DESIGN
 7 SA(LLD) → 8 Test(cases) → 9 SA(tasks)                   ← Phase 3 DETAIL
 10 Dev(code)[BUILD GATE] → 11 Review[GATE] → 12 Test      ← Phase 4 IMPLEMENT
    12 PASS→13 | FAIL→BACK-TO-PLAN→7 (≤3 cycles)
-13 Launch (build + deploy + browser)                       ← Phase 5 LAUNCH
+13 Launch (Boss: build + deploy + browser)                ← Phase 5 LAUNCH
 ```
 
 ## Layout — SSOT + thin adapters
@@ -50,14 +60,20 @@ docs/1-requirements · 2-design · 3-architecture · src · tests   ← artifact
 First, fill `docs/input/requirement.md` + `technical_architecture.md`. Then set the OpenDesign MCP
 package and enable Figma Dev Mode MCP. Then:
 
-| Tool                    | Command                                                                                                                          |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| GitHub Copilot (VSCode) | open repo → select a chat mode, or run `/orchestrator`, `/orchestrate`, `/ba`, `/design`, `/sa`, `/dev`, `/reviewer`, or `/test` |
-| OpenAI Codex            | copy `.codex/config.toml`→`~/.codex/config.toml`, `.codex/prompts/*`→`~/.codex/prompts/`, run `/orchestrate "<feature>"`         |
-| Claude Code             | open repo → `/orchestrate "<feature>"`                                                                                           |
-| opencode                | open repo → run the `orchestrator` agent with the feature                                                                        |
+| Tool                    | Command                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| GitHub Copilot (VSCode) | `/orchestrator build a real-time chat app` or `/orchestrate` (uses last requirement.md) |
+| Claude Code             | `/orchestrator build a real-time chat app` (planning + delegation, cost-optimized)      |
+| OpenAI Codex            | `/orchestrate "<feature>"` (Codex adapts the delegation chain)                          |
+| opencode                | run the `orchestrator` agent with the feature description                               |
 
-Manual single-role mode exists everywhere too (BA/Design/SA/Dev/Reviewer/Test) if you want to step in. In GitHub Copilot, use `/ba`, `/design`, `/sa`, `/dev`, `/reviewer`, or `/test`.
+**New: Planning phase** — The `/orchestrator` command now starts with a **planning step** (Sonnet 4.6)
+that analyzes your requirement, identifies parallelization opportunities, and logs assumptions. Then
+it delegates to cost-optimized sub-agents (GPT-5.4 mini) for specification, design, architecture, code,
+and testing. All decisions are logged in `docs/output/boss.log.md`.
+
+Manual single-role mode (BA/Design/SA/Dev/Reviewer/Test) is available on all platforms if you need
+to step in at any phase.
 
 ## Automation mechanisms (`.agents/protocols/`)
 
@@ -69,6 +85,13 @@ Manual single-role mode exists everywhere too (BA/Design/SA/Dev/Reviewer/Test) i
 | BACK-TO-PLAN        | `back-to-plan.md`  | Test fail → return to step 7, ≤3 cycles                   |
 | STEP-RESULT + state | `step-result.md`   | Standard handoff + `pipeline-context.yaml`                |
 | Token budget        | `token-budget.md`  | Read-by-reference, lazy-load, emit-don't-echo, cite-by-ID |
+
+## Model allocation — cost optimized
+
+- **Orchestrator (Steps 0 & 13)**: Claude Sonnet 4.6 — high reasoning for planning, gate logic, BACK-TO-PLAN decisions.
+- **All sub-agents (Steps 1–12)**: GPT-5.4 mini — sufficient for spec/design/code generation; 70% cost savings vs. Sonnet.
+
+This split gives you premium orchestration where it matters most (planning & recovery) and economical execution for routine tasks (generation & review).
 
 ## Add a new tool — zero rework
 

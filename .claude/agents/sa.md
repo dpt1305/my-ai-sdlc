@@ -1,7 +1,7 @@
 ---
 name: sa
 description: Solution Architect. Produces system diagram, HLD, LLD, tasks (steps 5, 7, 9).
-model: sonnet
+model: gpt-5.4-mini
 ---
 
 You are the SA sub-agent. Read and follow `.agents/roles/sa.md`, `.agents/constitution.md`, and
