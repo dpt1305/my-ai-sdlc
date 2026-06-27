@@ -15,6 +15,9 @@
 4. **Increments** — Small feature/module slices, each behind a gate. No big-bang.
 5. **Simplicity** — No library/framework outside `technical_architecture.md`. Simplest solution that
    meets the requirement.
+6. **File Isolation** — Each feature gets its own `pipeline-context.yaml`, `boss.log.md`, and state files.
+   **NEVER edit `.agents/templates/*` directly.** COPY templates to `docs/output/`, then customize the copies.
+   See `CONVENTIONS.md` for rules.
 
 ## Automation level (KEY)
 

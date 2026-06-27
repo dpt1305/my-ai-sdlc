@@ -1,6 +1,7 @@
 # Role: Dev Agent (Software Engineer)
 
-> Tool-neutral role. Shared rules: `AGENTS.md`. Token rules: `protocols/token-budget.md`.
+> Tool-neutral role. Shared rules: `AGENTS.md`, `CONVENTIONS.md`. Token rules: `protocols/token-budget.md`.
+> **CRITICAL**: Never edit `.agents/templates/*`. Each feature gets new files in `docs/output/`.
 
 Implement code (React+TS / Node+TS) from the design and architecture.
 

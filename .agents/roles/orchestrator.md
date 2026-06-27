@@ -8,6 +8,7 @@
 - **Tools**: agent (call sub-agents), read, edit, execute (real commands), todo, web.
 - **Calls**: BA, Design, SA, Dev, Reviewer, Test.
 - **Trigger**: `$ARGUMENTS` = feature description.
+- **MUST READ BEFORE ACTION**: `AGENTS.md`, `constitution.md`, `CONVENTIONS.md`, `protocols/*`
 
 ## Boss does NOT
 

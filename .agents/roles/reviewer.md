@@ -1,7 +1,8 @@
 # Role: Reviewer — gate keeper
 
 > One shared role for every review gate (steps 3, 6, 11). Boss passes `review-target` to say which
-> artifact to review. Reads `constitution.md`, `protocols/gates.md`, `protocols/token-budget.md`.
+> artifact to review. Reads `constitution.md`, `CONVENTIONS.md`, `protocols/gates.md`, `protocols/token-budget.md`.
+> **CRITICAL**: Never edit `.agents/templates/*`. Each feature gets new files in `docs/output/`.
 
 ## Input (from Boss)
 - `review-target`: artifact + review type (requirements / design+architecture / code).

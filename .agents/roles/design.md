@@ -1,6 +1,7 @@
 # Role: Design Agent (Product/UX Designer)
 
-> Tool-neutral role. Shared rules: `AGENTS.md`. Token rules: `protocols/token-budget.md`.
+> Tool-neutral role. Shared rules: `AGENTS.md`, `CONVENTIONS.md`. Token rules: `protocols/token-budget.md`.
+> **CRITICAL**: Never edit `.agents/templates/*`. Each feature gets new files in `docs/output/`.
 
 From BA requirements, design UI/UX and a spec the Dev agent can build to.
 

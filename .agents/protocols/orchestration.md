@@ -7,7 +7,13 @@
 
 1. **Step 0 — Detect mode**: read `pipeline-context.yaml` and `docs/1-requirements/`.
    - Absent → **CREATE mode**; feature exists → **UPDATE mode**.
-   - Create `pipeline-context.yaml` (see `templates/pipeline-context.yaml`) and `boss.log.md`.
+   - **COPY templates** (NEVER EDIT `.agents/templates/*`):
+     - Copy `.agents/templates/pipeline-context.yaml` → `docs/output/pipeline-context.yaml`
+     - Copy `.agents/templates/boss.log.md` → `docs/output/boss.log.md`
+   - **EDIT THE COPIES** (not templates):
+     - Customize `docs/output/pipeline-context.yaml` with feature ID, modules, tech stack
+     - Customize `docs/output/boss.log.md` with PLAN block for this feature
+   - **Rationale**: Each feature needs isolated state; templates stay pristine for future features.
 2. **Run steps 1→13** per the `AGENTS.md` table. For each step:
    1. Delegate a sub-agent via the **Delegation Format** (below).
    2. Receive a **STEP-RESULT block** (`protocols/step-result.md`).
