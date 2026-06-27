@@ -1,5 +1,5 @@
 ---
-mode: "ba"
+name: "ba"
 description: "Run the BA agent for requirements and user stories."
 ---
 

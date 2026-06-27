@@ -1,5 +1,5 @@
 ---
-mode: "orchestrator"
+name: "orchestrator"
 description: "Run the full 13-step AI-SDLC pipeline via the Orchestrator."
 ---
 

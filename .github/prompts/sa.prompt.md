@@ -1,5 +1,5 @@
 ---
-mode: "sa"
+name: "sa"
 description: "Run the Solution Architect agent for HLD, LLD, and system design."
 ---
 

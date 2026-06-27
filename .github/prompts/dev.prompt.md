@@ -1,5 +1,5 @@
 ---
-mode: "dev"
+name: "dev"
 description: "Run the Dev agent for implementation work."
 ---
 

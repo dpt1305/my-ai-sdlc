@@ -1,5 +1,5 @@
 ---
-mode: "reviewer"
+name: "reviewer"
 description: "Run the Reviewer agent for gate reviews."
 ---
 

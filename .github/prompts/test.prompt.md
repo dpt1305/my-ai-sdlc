@@ -1,5 +1,5 @@
 ---
-mode: "test"
+name: "test"
 description: "Run the Test agent for validation and QA work."
 ---
 

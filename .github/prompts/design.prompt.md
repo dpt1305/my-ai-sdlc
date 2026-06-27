@@ -1,5 +1,5 @@
 ---
-mode: "design"
+name: "design"
 description: "Run the Design agent for UI/UX specification work."
 ---
 
