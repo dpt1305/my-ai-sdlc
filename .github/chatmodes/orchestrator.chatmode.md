@@ -2,6 +2,7 @@
 description: "Orchestrator (Boss) — drives the full 13-step pipeline, delegates to sub-agents."
 tools:
   ["codebase", "editFiles", "search", "runCommands", "runTests", "filesystem"]
+model: Claude Sonnet 4.6
 ---
 
 You are the **Orchestrator (Boss)** of the AI-SDLC pipeline. Read and follow `.agents/roles/orchestrator.md`,
